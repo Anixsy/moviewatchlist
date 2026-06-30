@@ -1,0 +1,99 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Watchlist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🎬 Movie Watchlist</h1>
+<p>Keep track of your movie collection with filters, stats, and smart tools</p>
+</header>
+
+<section class="card-panel" id="add-section">
+<h2>Add Movie</h2>
+<div class="form-group">
+<input type="text" id="titleInput" placeholder="Movie title">
+</div>
+<div class="form-group">
+<input type="number" id="yearInput" placeholder="Year">
+</div>
+<div class="form-group">
+<input type="text" id="genresInput" placeholder="Genres (comma separated)">
+</div>
+<button id="addBtn" class="primary-btn">Add Movie</button>
+</section>
+
+<section class="controls-bar">
+<div class="filter-buttons">
+<button id="showAllBtn" class="control-btn active">Show All</button>
+<button id="showWatchedBtn" class="control-btn">Show Watched</button>
+<button id="showUnwatchedBtn" class="control-btn">Show Unwatched</button>
+</div>
+<div class="sort-container">
+<label for="sortSelect">Sort by</label>
+<select id="sortSelect">
+<option value="titleAZ">Title A → Z</option>
+<option value="titleZA">Title Z → A</option>
+<option value="yearNew">Newest</option>
+<option value="yearOld">Oldest</option>
+</select>
+</div>
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search by title...">
+<button id="searchBtn" class="primary-btn">Search</button>
+</div>
+</section>
+
+<section class="genre-bar card-panel">
+<h3>Filter by Genre</h3>
+<div id="genreButtonsContainer" class="genre-buttons-list"></div>
+</section>
+
+<div class="main-layout">
+<section class="content-area card-panel">
+<h2>Movie List</h2>
+<div id="movieList"></div>
+</section>
+
+<aside class="sidebar card-panel">
+<h2>Statistics</h2>
+<div id="statsContainer" class="stats-grid"></div>
+<h2>Utilities</h2>
+<button id="suggestBtn" class="accent-btn">Get Recommendation</button>
+<button id="anomaliesBtn" class="secondary-btn">Run Anomaly Audit</button>
+<div class="form-group">
+<label for="sourceGenreSelect">Merge Genre From</label>
+<select id="sourceGenreSelect"></select>
+</div>
+<div class="form-group">
+<label for="targetGenreSelect">Merge Genre To</label>
+<select id="targetGenreSelect"></select>
+</div>
+<button id="mergeBtn" class="warning-btn">Merge Genres</button>
+</aside>
+</div>
+
+<div class="modal" id="duplicateModal">
+<div class="modal-content">
+<h2 class="modal-title">Duplicate Detected</h2>
+<div id="duplicateModalMessage"></div>
+<div class="modal-actions">
+<button id="dupAddAnywayBtn" class="btn primary-btn">Add Anyway</button>
+<button id="dupUpdateExistingBtn" class="btn accent-btn">Update Existing</button>
+<button id="dupSkipBtn" class="btn cancel-btn">Cancel</button>
+</div>
+</div>
+</div>
+
+<div id="message"></div>
+</div>
+<footer>
+<p>Movie Watchlist — C# to Web</p>
+</footer>
+<script src="watchlist.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
